@@ -3,39 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RUSL Agriculture GPA Hub</title>
+  <title>AgriGPA — RUSL Faculty of Agriculture</title>
   <meta
     name="description"
-    content="GPA Calculator, Target Planner, Gold Medals, Dean's List Checker, and Specialization Guide for the Faculty of Agriculture, Rajarata University of Sri Lanka."
+    content="SGPA & FGPA Calculator, Target Planner, Gold Medals, Dean's List & Specialization Guide for the Faculty of Agriculture, Rajarata University of Sri Lanka."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314532d'/%3E%3Cpath d='M9 22c0-6 4.5-11.5 13-12-1 8-5.5 12-13 12Z' fill='none' stroke='%23facc15' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M9 22l6-6' stroke='%23facc15' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="bg-canvas" aria-hidden="true"></div>
+  <div class="faculty-stripe no-print" aria-hidden="true"></div>
 
-  <!-- Top Navigation Header -->
+  <!-- Top Navigation -->
   <header class="topbar no-print">
     <div class="topbar-inner">
       <a href="#calculator" class="brand" id="brand-link">
-        <span class="brand-emblem" aria-hidden="true">
+        <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
             <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
           </svg>
         </span>
-        <div>
-          <div class="brand-title">RUSL Agriculture GPA Hub</div>
-          <div class="brand-sub">Faculty of Agriculture • Rajarata University of Sri Lanka</div>
+        <div class="brand-text">
+          <span class="brand-title">AgriGPA <span class="brand-tag">RUSL</span></span>
+          <span class="brand-sub">Faculty of Agriculture • Puliyankulama</span>
         </div>
       </a>
 
-      <nav class="main-nav" aria-label="Primary pages">
+      <nav class="main-nav" aria-label="Primary navigation">
         <button type="button" class="nav-tab active" data-page="calculator">Calculator</button>
         <button type="button" class="nav-tab" data-page="planner">Target Planner</button>
         <button type="button" class="nav-tab" data-page="honours">Medals &amp; Dean's List</button>
@@ -47,10 +52,14 @@
           type="button"
           class="theme-toggle"
           id="theme-toggle-btn"
-          aria-label="Toggle dark mode"
+          aria-label="Toggle color theme"
           title="Switch Light / Dark mode"
         >
-          <span class="theme-icon" id="theme-icon" aria-hidden="true">🌙</span>
+          <span class="theme-icon" id="theme-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </span>
           <span class="theme-label" id="theme-label">Dark</span>
         </button>
       </div>
@@ -60,27 +69,32 @@
   <div class="page-shell">
     <!-- ==================== PAGE 1: CALCULATOR ==================== -->
     <section class="page-view active" id="page-calculator" aria-labelledby="calc-heading">
-      <div class="page-banner no-print">
-        <div>
-          <span class="agri-pill">BSc Hons (Agriculture) • 2021–2025 Prospectus</span>
-          <h1>Academic GPA Calculator</h1>
+      <div class="page-head no-print">
+        <div class="page-head-text">
+          <div class="kicker">BSc Hons (Agriculture) • Prospectus 2021–2025</div>
+          <h1 id="calc-heading">GPA Calculator</h1>
           <p>
-            Calculate your Semester GPA (SGPA) or Final GPA (FGPA), convert marks to grades,
-            and check repeat or Gold Medal rules in real time.
+            Select a semester or specialization, enter letter grades or raw marks, and track class
+            eligibility against faculty rules.
           </p>
         </div>
-        <div class="banner-tools">
-          <button type="button" class="btn-outline" id="print-report-btn">
-            <span aria-hidden="true">🖨️</span> Print / Save PDF
+
+        <div class="toolbar">
+          <button type="button" class="tool-btn" id="print-report-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9" /><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /><rect x="6" y="14" width="12" height="8" /></svg>
+            <span>Print PDF</span>
           </button>
-          <button type="button" class="btn-outline" id="copy-share-btn">
-            <span aria-hidden="true">🔗</span> Share Link
+          <button type="button" class="tool-btn" id="copy-share-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg>
+            <span>Share Link</span>
           </button>
-          <button type="button" class="btn-outline" id="export-backup-btn">
-            <span aria-hidden="true">⬇️</span> Backup
+          <button type="button" class="tool-btn" id="export-backup-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+            <span>Backup</span>
           </button>
-          <label class="btn-outline file-btn">
-            <span aria-hidden="true">⬆️</span> Restore
+          <label class="tool-btn file-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
+            <span>Restore</span>
             <input type="file" id="import-backup-input" accept=".json,application/json" hidden />
           </label>
         </div>
@@ -88,7 +102,7 @@
 
       <div class="toast hidden no-print" id="action-toast" role="status" aria-live="polite"></div>
 
-      <!-- Print-only formal header -->
+      <!-- Print-only formal transcript header -->
       <div class="print-only print-header">
         <h2>Faculty of Agriculture — Rajarata University of Sri Lanka</h2>
         <p>BSc Hons (Agriculture) Unofficial Academic GPA Summary • Generated <span id="print-date"></span></p>
@@ -96,57 +110,42 @@
       </div>
 
       <div class="workspace">
-        <section class="card calculator-card">
-          <div class="card-header no-print">
-            <div class="card-title-group">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="4" y="2" width="16" height="20" rx="2" />
-                  <line x1="8" y1="6" x2="16" y2="6" />
-                  <line x1="8" y1="10" x2="8" y2="10.01" />
-                  <line x1="12" y1="10" x2="12" y2="10.01" />
-                  <line x1="16" y1="10" x2="16" y2="10.01" />
-                  <line x1="8" y1="14" x2="8" y2="14.01" />
-                  <line x1="12" y1="14" x2="12" y2="14.01" />
-                  <line x1="16" y1="14" x2="16" y2="14.01" />
-                  <line x1="8" y1="18" x2="12" y2="18" />
-                </svg>
-              </span>
-              <h2 id="calc-heading">Module &amp; Grade Entry</h2>
+        <section class="panel calculator-panel">
+          <div class="panel-head no-print">
+            <div class="panel-title">
+              <h2>Coursework &amp; Grades</h2>
+              <span class="status-dot" title="Auto-saved in this browser">Auto-saved</span>
             </div>
 
-            <div class="header-controls">
-              <div class="segmented" role="group" aria-label="Entry mode">
-                <button type="button" class="seg-btn active" id="entry-grade-btn">Grades (A+..F)</button>
-                <button type="button" class="seg-btn" id="entry-marks-btn">Marks (0–100%)</button>
-              </div>
-              <span class="save-badge">Saved locally</span>
+            <div class="segmented" role="group" aria-label="Grade input format">
+              <button type="button" class="seg-btn active" id="entry-grade-btn">Grade (A+..F)</button>
+              <button type="button" class="seg-btn" id="entry-marks-btn">Marks (%)</button>
             </div>
           </div>
 
-          <!-- Optional Student Info for PDF Print -->
+          <!-- Optional Student Info for PDF Report -->
           <div class="student-meta-bar no-print">
             <input
               type="text"
               id="student-name-input"
-              class="meta-input"
-              placeholder="Your Name (optional for PDF report)"
+              class="field-input"
+              placeholder="Student name (for PDF export)"
               aria-label="Student name for PDF report"
             />
             <input
               type="text"
               id="student-index-input"
-              class="meta-input"
-              placeholder="Index / Reg. No. (optional, e.g. AG/2021/001)"
+              class="field-input"
+              placeholder="Registration no. (e.g. AG/2021/045)"
               aria-label="Registration number for PDF report"
             />
           </div>
 
-          <!-- Semester Mode Grid -->
+          <!-- Semester Mode Selector -->
           <div class="mode-section no-print">
-            <div class="section-label-row">
-              <span class="section-label">Select Semester / Preset</span>
-              <span class="section-hint">Grades are remembered when switching presets</span>
+            <div class="section-meta">
+              <span class="section-label">Semester Preset</span>
+              <span class="section-hint">Entered grades persist across presets</span>
             </div>
             <div class="mode-grid" id="mode-grid" role="group" aria-label="Semester preset modes"></div>
           </div>
@@ -154,158 +153,132 @@
           <!-- Specialization Panel -->
           <div class="spec-panel hidden no-print" id="spec-panel">
             <div class="spec-field">
-              <label for="spec-select">Specialization Module (Year 3 Sem 2 – Year 4)</label>
+              <label for="spec-select">Specialization Track (Y3S2 – Y4S2)</label>
               <select id="spec-select"></select>
             </div>
             <div class="spec-field" id="optional-picker-wrap">
-              <label for="optional-select">Add Optional Elective (Min. 18 credits in Y3S2)</label>
+              <label for="optional-select">Add Y3S2 Optional Elective (Min. 18 cr total)</label>
               <div class="optional-row">
                 <select id="optional-select"></select>
-                <button type="button" class="btn-secondary" id="add-optional-btn">+ Add Elective</button>
+                <button type="button" class="btn-subtle" id="add-optional-btn">+ Add</button>
               </div>
             </div>
           </div>
 
-          <!-- Quick Marks-to-Grade Helper Strip -->
+          <!-- Quick Marks Converter -->
           <div class="marks-helper-bar no-print" id="marks-helper-bar">
-            <span class="helper-label">Quick Marks → Grade:</span>
+            <span class="helper-label">Quick Mark Check</span>
             <input
               type="number"
               id="quick-marks-input"
               min="0"
               max="100"
-              placeholder="e.g. 78"
+              placeholder="0–100"
               aria-label="Quick percentage mark converter"
             />
-            <span class="helper-result" id="quick-marks-result">Enter 0–100% to check Table 8.1 grade</span>
+            <span class="helper-result" id="quick-marks-result">Type a percentage to check Table 8.1 grade</span>
           </div>
 
-          <div class="modules-header">
-            <span>Module Name</span>
-            <span>Credits</span>
-            <span id="col-grade-label">Grade</span>
-            <span class="col-gpa-flag">Type</span>
-            <span class="col-attempt">Attempt</span>
+          <div class="modules-table-head">
+            <span>Course</span>
+            <span class="align-center">Cr</span>
+            <span class="align-center" id="col-grade-label">Grade</span>
+            <span class="align-center">Type</span>
+            <span class="align-center">Attempt</span>
             <span class="sr-only no-print">Remove</span>
           </div>
 
           <div class="modules-list" id="modules-list"></div>
 
           <div class="actions-bar no-print">
-            <button type="button" class="btn-ghost" id="add-module-btn">
-              <span class="plus-circle" aria-hidden="true">+</span> Add Module
+            <button type="button" class="btn-add-row" id="add-module-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+              <span>Add Custom Course</span>
             </button>
-            <div class="actions-right">
-              <button type="button" class="btn-text" id="clear-grades-btn">Reset Grades</button>
-            </div>
+            <button type="button" class="btn-reset" id="clear-grades-btn">Clear View Grades</button>
           </div>
 
-          <!-- Gold Medal & Repeat Rule Alerts -->
           <div class="rules-alerts" id="rules-alerts"></div>
 
-          <!-- Summary Box -->
-          <section class="summary-box" aria-labelledby="summary-heading">
-            <div class="summary-header">
-              <span class="card-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
-                  <rect x="9" y="3" width="6" height="4" rx="1" />
-                  <line x1="9" y1="12" x2="15" y2="12" />
-                  <line x1="9" y1="16" x2="13" y2="16" />
-                </svg>
-              </span>
-              <h3 id="summary-heading">Academic Summary</h3>
-            </div>
-
-            <div class="summary-metrics">
-              <div class="metric">
-                <span class="metric-label">Graded GPA Modules</span>
-                <span class="metric-value" id="summary-modules">0</span>
-              </div>
-              <div class="metric">
-                <span class="metric-label">GPA Credits</span>
-                <span class="metric-value" id="summary-gpa-credits">0</span>
-              </div>
-              <div class="metric">
-                <span class="metric-label">Earned / 128 Credits</span>
-                <span class="metric-value" id="summary-earned-credits">0 / 128</span>
-              </div>
-              <div class="metric">
-                <span class="metric-label">Referred Credits</span>
-                <span class="metric-value" id="summary-referred-credits">0 / 6 max</span>
-              </div>
-            </div>
-
-            <div class="summary-divider"></div>
-
-            <div class="summary-gpa-row">
+          <!-- Summary Block -->
+          <section class="summary-block" aria-labelledby="summary-heading">
+            <div class="summary-top">
               <div>
-                <div class="gpa-title" id="gpa-mode-title">Semester GPA (SGPA)</div>
-                <div class="gpa-subnote" id="summary-note">
-                  ** Non-GPA courses count toward earned credits when passed, and are excluded from GPA.
+                <div class="summary-kicker" id="gpa-mode-title">Semester GPA (SGPA)</div>
+                <div class="summary-subnote" id="summary-note">
+                  Courses marked ** (Non-GPA) count toward earned credits only.
                 </div>
               </div>
-              <div class="gpa-result-block">
+              <div class="gpa-display">
                 <div class="gpa-number" id="summary-gpa">0.00</div>
-                <div class="standing-badge neutral" id="summary-standing">Enter grades to calculate</div>
+                <span class="standing-badge neutral" id="summary-standing">No grades entered</span>
               </div>
             </div>
+
+            <div class="credit-progress-wrap">
+              <div class="credit-progress-labels">
+                <span>Graduation Progress</span>
+                <span class="mono" id="summary-earned-credits">0 / 128 cr</span>
+              </div>
+              <div class="credit-progress-track">
+                <div class="credit-progress-fill" id="credit-progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="summary-stats">
+              <div class="stat-cell">
+                <span class="stat-label">Graded Courses</span>
+                <span class="stat-value mono" id="summary-modules">0</span>
+              </div>
+              <div class="stat-cell">
+                <span class="stat-label">GPA Credits</span>
+                <span class="stat-value mono" id="summary-gpa-credits">0</span>
+              </div>
+              <div class="stat-cell">
+                <span class="stat-label">Referred Credits</span>
+                <span class="stat-value mono" id="summary-referred-credits">0 / 6</span>
+              </div>
+            </div>
+
+            <div class="grade-dist-row" id="grade-dist-row"></div>
           </section>
         </section>
 
         <aside class="side-column no-print">
-          <section class="card scale-card" aria-labelledby="scale-heading">
-            <div class="card-header compact">
-              <div class="card-title-group">
-                <span class="card-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="18" height="18" rx="2" />
-                    <line x1="3" y1="9" x2="21" y2="9" />
-                    <line x1="9" y1="21" x2="9" y2="9" />
-                  </svg>
-                </span>
-                <h2 id="scale-heading">Grading Scale (Table 8.1)</h2>
-              </div>
+          <section class="panel" aria-labelledby="scale-heading">
+            <div class="panel-head compact">
+              <h2 id="scale-heading">Grading Scale</h2>
+              <span class="ref-tag">Table 8.1</span>
             </div>
-
-            <table class="data-table">
+            <table class="ref-table">
               <thead>
                 <tr>
-                  <th>GRADE</th>
+                  <th>Grade</th>
                   <th>GPV</th>
-                  <th>MARKS (%)</th>
+                  <th>Marks (%)</th>
                 </tr>
               </thead>
               <tbody id="grading-scale-body"></tbody>
             </table>
           </section>
 
-          <section class="card class-card" aria-labelledby="classes-heading">
-            <div class="card-header compact">
-              <div class="card-title-group">
-                <span class="card-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="8" r="6" />
-                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
-                  </svg>
-                </span>
-                <h2 id="classes-heading">Awarding of Classes (Table 8.3)</h2>
-              </div>
+          <section class="panel" aria-labelledby="classes-heading">
+            <div class="panel-head compact">
+              <h2 id="classes-heading">Degree Classes</h2>
+              <span class="ref-tag">Table 8.3</span>
             </div>
-
-            <table class="data-table classes-table">
+            <table class="ref-table classes-table">
               <thead>
                 <tr>
-                  <th>LEVEL OF PERFORMANCE</th>
+                  <th>Standing</th>
                   <th>FGPA</th>
                 </tr>
               </thead>
               <tbody id="degree-classes-body"></tbody>
             </table>
-
-            <p class="prospectus-footnote">
-              Minimum 128 credits required within 4 academic years for a class. First Class is not
-              awarded if referred courses exceed 6 credits. Repeated "F" courses are capped at "C".
+            <p class="ref-note">
+              Min. 128 credits within 4 academic years. First Class requires ≤ 6 referred credits;
+              repeated "F" courses are capped at "C".
             </p>
           </section>
         </aside>
@@ -314,31 +287,27 @@
 
     <!-- ==================== PAGE 2: TARGET GPA PLANNER ==================== -->
     <section class="page-view" id="page-planner" aria-labelledby="planner-heading">
-      <div class="page-banner">
-        <div>
-          <span class="agri-pill">Goal Forecasting &amp; Repeat Rules</span>
+      <div class="page-head">
+        <div class="page-head-text">
+          <div class="kicker">Academic Forecasting</div>
           <h1 id="planner-heading">Target GPA Planner</h1>
           <p>
-            Calculate the average GPA and grades you need in your remaining semesters to reach
-            First Class (3.70+) or Second Class Upper (3.30+).
+            Work out the semester average you need across your remaining credits to hit First Class
+            (3.70+) or Second Class Upper (3.30+).
           </p>
         </div>
-        <div class="banner-tools">
-          <button type="button" class="btn-primary" id="sync-from-calc-btn">
-            Sync from Calculator
-          </button>
-        </div>
+        <button type="button" class="btn-solid" id="sync-from-calc-btn">Sync from Calculator</button>
       </div>
 
       <div class="planner-grid">
-        <section class="card">
-          <div class="card-header">
-            <h2>Your Current Progress</h2>
+        <section class="panel">
+          <div class="panel-head compact">
+            <h2>Current Standing</h2>
           </div>
 
           <div class="form-grid">
             <div class="field-group">
-              <label for="planner-cur-gpa">Current Cumulative GPA (0.00 – 4.00)</label>
+              <label for="planner-cur-gpa">Current GPA (0.00 – 4.00)</label>
               <input type="number" id="planner-cur-gpa" min="0" max="4" step="0.01" value="3.20" />
             </div>
             <div class="field-group">
@@ -347,8 +316,8 @@
             </div>
             <div class="field-group">
               <label for="planner-rem-credits">Remaining GPA Credits</label>
-              <input type="number" id="planner-rem-credits" min="0" max="200" step="1" value="60" />
-              <span class="field-hint">Tip: Total core + spec GPA credits ≈ 110–116 (out of 128 min. total credits)</span>
+              <input type="number" id="planner-rem-credits" min="0" max="200" step="1" value="64" />
+              <span class="field-hint">Core + specialization GPA courses total roughly 110–116 credits.</span>
             </div>
             <div class="field-group">
               <label for="planner-custom-target">Custom Target FGPA</label>
@@ -359,17 +328,18 @@
           <div class="planner-max-box" id="planner-max-box"></div>
         </section>
 
-        <section class="card">
-          <div class="card-header">
-            <h2>Required Average in Remaining Semesters</h2>
+        <section class="panel">
+          <div class="panel-head compact">
+            <h2>Required Remaining Average</h2>
           </div>
           <div class="target-cards" id="target-cards"></div>
         </section>
       </div>
 
-      <section class="card rules-card">
-        <div class="card-header">
-          <h2>Prospectus Repeat, Probation &amp; First Class Rules Check</h2>
+      <section class="panel rules-panel">
+        <div class="panel-head compact">
+          <h2>Prospectus Compliance Check</h2>
+          <span class="ref-tag">Sections 8.3 &amp; 8.4</span>
         </div>
         <div class="rule-checklist" id="planner-rules-check"></div>
       </section>
@@ -377,52 +347,52 @@
 
     <!-- ==================== PAGE 3: MEDALS & DEAN'S LIST ==================== -->
     <section class="page-view" id="page-honours" aria-labelledby="honours-heading">
-      <div class="page-banner">
-        <div>
-          <span class="agri-pill">Prospectus Section 9.0 • Awards &amp; Recognition</span>
-          <h1 id="honours-heading">Gold Medals, Prizes &amp; Dean's List</h1>
+      <div class="page-head">
+        <div class="page-head-text">
+          <div class="kicker">Prospectus Section 9.0</div>
+          <h1 id="honours-heading">Medals, Awards &amp; Dean's List</h1>
           <p>
-            Explore all 14 Faculty of Agriculture Gold Medals, Faculty Awards, and check your
-            Dean's List readiness based on your current calculator progress.
+            All 14 Faculty Gold Medals, annual Faculty Awards, and an interactive Dean's List
+            application checklist.
           </p>
         </div>
       </div>
 
       <div class="honours-top-grid">
-        <!-- Dean's List Section -->
-        <section class="card">
-          <div class="card-header">
-            <h2>Dean's List Eligibility &amp; Checklist (Section 9.2)</h2>
+        <section class="panel">
+          <div class="panel-head compact">
+            <h2>Dean's List Readiness</h2>
+            <span class="ref-tag">Section 9.2</span>
           </div>
           <p class="muted-copy">
-            Students may apply at the end of each academic year through the <strong>MIS</strong> with
-            supporting proofs and mentor recommendation. Recognized with a certificate and transcript notation.
+            Applications are submitted at the end of each academic year via the <strong>MIS</strong>
+            with supporting evidence and mentor recommendation.
           </p>
-
-          <div class="deans-status-box" id="deans-status-box"></div>
-
+          <div class="info-callout" id="deans-status-box"></div>
           <div class="deans-checklist" id="deans-checklist"></div>
         </section>
 
-        <!-- Faculty Awards & Eligibility Summary -->
-        <section class="card">
-          <div class="card-header">
-            <h2>Faculty Awards &amp; Medal Readiness (Sections 9.1 &amp; 9.3)</h2>
+        <section class="panel">
+          <div class="panel-head compact">
+            <h2>Awards &amp; Medal Standing</h2>
+            <span class="ref-tag">Sections 9.1 &amp; 9.3</span>
           </div>
-          <div class="award-highlight">
-            <h3>Faculty Awards (Section 9.3)</h3>
+          <div class="award-callout">
+            <div class="award-callout-title">Faculty Awards (4 per year)</div>
             <p>
-              <strong>4 Faculty Awards</strong> are awarded per year for exceptional academic excellence
-              based on the <strong>SGPA</strong> of the application year (apply via MIS with mentor recommendation).
+              Awarded annually for exceptional academic excellence based on the SGPA of the year of
+              application (apply through MIS with mentor recommendation).
             </p>
           </div>
-          <div class="medal-readiness-box" id="medal-readiness-box"></div>
+          <div class="info-callout" id="medal-readiness-box"></div>
         </section>
       </div>
 
-      <section class="card medals-section">
-        <div class="card-header">
-          <h2>All 14 Faculty Gold Medals (Section 9.1)</h2>
+      <section class="panel medals-section">
+        <div class="panel-head">
+          <div>
+            <h2>Faculty Gold Medals (14)</h2>
+          </div>
           <div class="segmented" role="group" aria-label="Filter gold medals">
             <button type="button" class="seg-btn active" id="medals-filter-all">All 14 Medals</button>
             <button type="button" class="seg-btn" id="medals-filter-spec">My Specialization</button>
@@ -434,37 +404,37 @@
 
     <!-- ==================== PAGE 4: SPECIALIZATIONS ==================== -->
     <section class="page-view" id="page-specializations" aria-labelledby="specs-heading">
-      <div class="page-banner">
-        <div>
-          <span class="agri-pill">Prospectus Sections 2.4, 6.0 &amp; 7.0</span>
+      <div class="page-head">
+        <div class="page-head-text">
+          <div class="kicker">Prospectus Sections 2.4, 6.0 &amp; 7.0</div>
           <h1 id="specs-heading">Specialization Process &amp; Benefits</h1>
           <p>
-            Understand how specialization selection works after Year 3 Semester 1, industrial training
-            and research project requirements, and what each of the 8 tracks offers.
+            How specialization allocation works after Semester 5, training &amp; research weights,
+            and what each of the 8 modules leads to.
           </p>
         </div>
       </div>
 
-      <section class="card">
-        <div class="card-header">
-          <h2>How the Specialization Process Works</h2>
+      <section class="panel">
+        <div class="panel-head compact">
+          <h2>Progression Timeline</h2>
+          <span class="ref-tag">Section 7.1 – 7.3</span>
         </div>
         <div class="timeline-grid" id="spec-process-timeline"></div>
       </section>
 
-      <section class="card specs-list-card">
-        <div class="card-header">
-          <h2>The 8 Specialization Modules &amp; Career Benefits</h2>
+      <section class="panel specs-list-panel">
+        <div class="panel-head compact">
+          <h2>8 Specialization Modules</h2>
+          <span class="ref-tag">4 Departments</span>
         </div>
         <div class="specs-grid" id="specs-benefits-grid"></div>
       </section>
     </section>
 
     <footer class="footer no-print">
-      <p>
-        RUSL Agriculture GPA Hub • Built from the Faculty of Agriculture Prospectus (2021–2025) •
-        Always verify final results with the Faculty Examination Branch / MIS.
-      </p>
+      <span>AgriGPA • Faculty of Agriculture, Rajarata University of Sri Lanka (Prospectus 2021–2025)</span>
+      <span>Verify official grades &amp; graduation status with the Examination Branch / MIS.</span>
     </footer>
   </div>
 
