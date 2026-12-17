@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RUSL Agriculture GPA Calculator</title>
+  <meta
+    name="description"
+    content="Calculate your SGPA and FGPA for the BSc Hons (Agriculture) degree at the Faculty of Agriculture, Rajarata University of Sri Lanka."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-title-row">
+        <span class="hero-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          </svg>
+        </span>
+        <h1>RUSL Agriculture GPA Calculator</h1>
+      </div>
+      <p class="hero-subtitle">
+        Faculty of Agriculture • Rajarata University of Sri Lanka (BSc Hons Agriculture).
+        Select your semester or specialization, enter your grades, and get your live SGPA / FGPA.
+      </p>
+    </header>
+
+    <main class="workspace">
+      <section class="card calculator-card" aria-labelledby="calc-heading">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="16" height="20" rx="2" />
+                <line x1="8" y1="6" x2="16" y2="6" />
+                <line x1="8" y1="10" x2="8" y2="10.01" />
+                <line x1="12" y1="10" x2="12" y2="10.01" />
+                <line x1="16" y1="10" x2="16" y2="10.01" />
+                <line x1="8" y1="14" x2="8" y2="14.01" />
+                <line x1="12" y1="14" x2="12" y2="14.01" />
+                <line x1="16" y1="14" x2="16" y2="14.01" />
+                <line x1="8" y1="18" x2="12" y2="18" />
+                <line x1="16" y1="18" x2="16" y2="18.01" />
+              </svg>
+            </span>
+            <h2 id="calc-heading">GPA Calculator</h2>
+          </div>
+          <span class="save-badge" id="save-status">Saved locally</span>
+        </div>
+
+        <div class="mode-section">
+          <div class="section-label-row">
+            <span class="section-label">Select Mode</span>
+            <span class="section-hint">Grades are remembered across presets</span>
+          </div>
+          <div class="mode-grid" id="mode-grid" role="group" aria-label="Semester preset modes"></div>
+        </div>
+
+        <div class="spec-panel hidden" id="spec-panel">
+          <div class="spec-field">
+            <label for="spec-select">Specialization Module (Year 3 Sem 2 – Year 4)</label>
+            <select id="spec-select"></select>
+          </div>
+          <div class="spec-field" id="optional-picker-wrap">
+            <label for="optional-select">Add Optional Elective (Min. 18 credits in Y3S2)</label>
+            <div class="optional-row">
+              <select id="optional-select"></select>
+              <button type="button" class="btn-secondary" id="add-optional-btn">+ Add Elective</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modules-header">
+          <span>Module Name</span>
+          <span>Credits</span>
+          <span>Grade</span>
+          <span class="col-gpa-flag" title="Non-GPA subjects (** in prospectus) do not affect GPA">Type</span>
+          <span class="sr-only">Remove</span>
+        </div>
+
+        <div class="modules-list" id="modules-list"></div>
+
+        <div class="actions-bar">
+          <button type="button" class="btn-ghost" id="add-module-btn">
+            <span class="plus-circle" aria-hidden="true">+</span> Add Module
+          </button>
+          <div class="actions-right">
+            <button type="button" class="btn-text" id="clear-grades-btn">Reset Grades</button>
+          </div>
+        </div>
+
+        <section class="summary-box" aria-labelledby="summary-heading">
+          <div class="summary-header">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+                <rect x="9" y="3" width="6" height="4" rx="1" />
+                <line x1="9" y1="12" x2="15" y2="12" />
+                <line x1="9" y1="16" x2="13" y2="16" />
+              </svg>
+            </span>
+            <h3 id="summary-heading">Summary</h3>
+          </div>
+
+          <div class="summary-metrics">
+            <div class="metric">
+              <span class="metric-label">Graded GPA Modules</span>
+              <span class="metric-value" id="summary-modules">0</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">GPA Credits</span>
+              <span class="metric-value" id="summary-gpa-credits">0</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Earned / 128 Credits</span>
+              <span class="metric-value" id="summary-earned-credits">0</span>
+            </div>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="summary-gpa-row">
+            <div>
+              <div class="gpa-title" id="gpa-mode-title">Cumulative GPA</div>
+              <div class="gpa-subnote" id="summary-note">
+                ** Non-GPA courses count toward credits but are excluded from GPA.
+              </div>
+            </div>
+            <div class="gpa-result-block">
+              <div class="gpa-number" id="summary-gpa">0.00</div>
+              <div class="standing-badge neutral" id="summary-standing">Enter grades to calculate</div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <aside class="side-column">
+        <section class="card scale-card" aria-labelledby="scale-heading">
+          <div class="card-header compact">
+            <div class="card-title-group">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <line x1="3" y1="9" x2="21" y2="9" />
+                  <line x1="9" y1="21" x2="9" y2="9" />
+                </svg>
+              </span>
+              <h2 id="scale-heading">Grading Scale</h2>
+            </div>
+          </div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>GRADE</th>
+                <th>GPA</th>
+                <th>MARKS (%)</th>
+              </tr>
+            </thead>
+            <tbody id="grading-scale-body"></tbody>
+          </table>
+        </section>
+
+        <section class="card class-card" aria-labelledby="classes-heading">
+          <div class="card-header compact">
+            <div class="card-title-group">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6" />
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                </svg>
+              </span>
+              <h2 id="classes-heading">Awarding of Classes</h2>
+            </div>
+          </div>
+
+          <table class="data-table classes-table">
+            <thead>
+              <tr>
+                <th>LEVEL OF PERFORMANCE</th>
+                <th>FGPA</th>
+              </tr>
+            </thead>
+            <tbody id="degree-classes-body"></tbody>
+          </table>
+
+          <p class="prospectus-footnote">
+            Minimum 128 credits required for graduation. Repeated "F" courses are capped at "C".
+          </p>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p>
+        RUSL Faculty of Agriculture GPA Calculator • Based on Prospectus 2021–2025 (Section 8.0).
+      </p>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

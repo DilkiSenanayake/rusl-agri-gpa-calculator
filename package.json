@@ -1,0 +1,18 @@
+{
+  "name": "rusl-agri-gpa-calculator",
+  "version": "1.0.0",
+  "description": "GPA Calculator for the Faculty of Agriculture, Rajarata University of Sri Lanka (BSc Hons Agriculture).",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "rusl",
+    "rajarata-university",
+    "faculty-of-agriculture",
+    "gpa-calculator",
+    "sri-lanka"
+  ],
+  "license": "MIT"
+}
